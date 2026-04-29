@@ -1,0 +1,24 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data / DB
+backend/data/
+*.db
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Model weights (large; download with Ultralytics or add via Git LFS if you want them in repo)
+*.pt
+
+# Env
+.env
+.env.local

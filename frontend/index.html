@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartVision | AI-Powered Traffic Monitoring</title>
+    <meta
+      name="description"
+      content="SmartVision is an AI-powered traffic monitoring and violation detection system for modern smart cities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8lYj0P5h5L2xQvQbQ4Y6p4YvYf9AN1w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        SmartVision
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#realtime-lab">Real-Time Lab</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="theme-toggle-btn" type="button">Light Mode</button>
+        <a class="btn btn-outline" href="#demo">View Demo</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="section hero reveal">
+        <div class="hero-content">
+          <p class="eyebrow">AI-Powered Traffic Monitoring & Violation Detection System</p>
+          <h1>SmartVision</h1>
+          <p class="lead">
+            An end-to-end computer vision portfolio build: capture frames in the browser, run a YOLOv8 +
+            DeepSORT service locally, evaluate calibrated traffic rules, and persist violations to SQLite for
+            credible demos and interviews.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">View Demo</a>
+            <a class="btn btn-secondary" href="#features">Explore Features</a>
+          </div>
+          <div class="hero-impact">
+            <div><strong data-hero-metric="violations-today">0</strong><span>Violations logged today (UTC)</span></div>
+            <div><strong data-hero-metric="red-today">0</strong><span>Red-light events today</span></div>
+            <div><strong data-hero-metric="wrong-today">0</strong><span>Wrong-way events today</span></div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-title">Live AI Pipeline</div>
+          <ul>
+            <li><i class="fa-solid fa-video"></i> Webcam / upload lab → JPEG frames to the API</li>
+            <li><i class="fa-solid fa-brain"></i> YOLOv8 + DeepSORT tracking</li>
+            <li><i class="fa-solid fa-sliders"></i> JSON-calibrated rules (stop line, direction, scale)</li>
+            <li><i class="fa-solid fa-database"></i> SQLite-backed violation history + stats</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="section reveal">
+        <h2>About the Project</h2>
+        <p>
+          SmartVision is a reference smart-city traffic analytics system: detect and track vehicles, evaluate
+          explainable rules, and store structured violation records. It is designed to show how a real
+          product team would separate model inference, calibration, and policy logic.
+        </p>
+        <p>
+          The landing page connects to a local Flask API. That keeps the story honest: you can point to real
+          code paths (vision + persistence) instead of mock JSON.
+        </p>
+      </section>
+
+      <section id="features" class="section reveal">
+        <h2>Core Features</h2>
+        <div id="feature-grid" class="card-grid"></div>
+      </section>
+
+      <section id="highlights" class="section reveal">
+        <h2>Engineering Highlights</h2>
+        <div id="highlight-grid" class="card-grid"></div>
+      </section>
+
+      <section id="workflow" class="section reveal">
+        <h2>System Workflow</h2>
+        <div id="workflow-steps" class="steps"></div>
+      </section>
+
+      <section id="architecture" class="section reveal">
+        <h2>System Architecture</h2>
+        <div class="architecture">
+          <div class="arch-node">Input Layer<br /><span>CCTV Streams</span></div>
+          <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="arch-node">AI Processing<br /><span>Detection + Tracking + OCR</span></div>
+          <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="arch-node">Violation Engine<br /><span>Rules + Event Scoring</span></div>
+          <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="arch-node">Database<br /><span>Events + Metadata</span></div>
+          <div class="arch-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="arch-node">Dashboard<br /><span>Live Ops + Insights</span></div>
+        </div>
+      </section>
+
+      <section id="metrics" class="section reveal">
+        <h2>Performance Metrics</h2>
+        <p class="lead" style="margin-top: -0.5rem">
+          Live throughput and model benchmarks are intentionally not faked here—wire your own timers and
+          evaluation sets, then drop the numbers into <code>/stats</code>.
+        </p>
+        <div class="metric-grid">
+          <article class="metric-card">
+            <h3>Detection Accuracy</h3>
+            <p id="metric-detection-accuracy">Not measured</p>
+          </article>
+          <article class="metric-card">
+            <h3>Processing Speed</h3>
+            <p id="metric-fps">Not measured</p>
+          </article>
+          <article class="metric-card">
+            <h3>OCR Accuracy</h3>
+            <p id="metric-ocr-accuracy">Not measured</p>
+          </article>
+          <article class="metric-card">
+            <h3>Inference Latency</h3>
+            <p id="metric-latency">Not measured</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="demo" class="section reveal">
+        <h2>Live Demo</h2>
+        <div class="demo-box">
+          <i class="fa-solid fa-play"></i>
+          <p>Demo Video / GIF Placeholder</p>
+          <small>Replace with product walkthrough recording</small>
+        </div>
+        <div class="api-live">
+          <button class="btn btn-primary" id="run-detect-btn">Run /detect (synthetic frame)</button>
+          <p id="api-status" class="status-text">Backend status: checking...</p>
+          <pre id="detect-output" class="code-output">Detection output will appear here.</pre>
+        </div>
+      </section>
+
+      <section id="realtime-lab" class="section reveal">
+        <h2>Real-Time Violation Lab</h2>
+        <p class="lead">
+          Connect a webcam or upload traffic footage. Frames are sent as JPEG data URLs to
+          <code>POST /detect</code> on <code>http://127.0.0.1:8010</code>, using the same path as a CCTV
+          worker would.
+        </p>
+        <div class="realtime-grid">
+          <div class="video-panel">
+            <video id="traffic-video" autoplay muted playsinline controls></video>
+            <div class="realtime-controls">
+              <button class="btn btn-primary" id="connect-webcam-btn" type="button">Connect Webcam</button>
+              <button class="btn btn-secondary" id="stop-webcam-btn" type="button">Stop Webcam</button>
+              <label class="btn btn-outline file-label" for="traffic-video-upload">Upload Traffic Video</label>
+              <input id="traffic-video-upload" type="file" accept="video/*" />
+            </div>
+          </div>
+          <div class="realtime-panel">
+            <button class="btn btn-primary" id="start-realtime-btn" type="button">Start Real-Time Detection</button>
+            <button class="btn btn-secondary" id="stop-realtime-btn" type="button">Stop Detection</button>
+            <p id="realtime-status" class="status-text">Real-time detection idle.</p>
+            <div id="realtime-log" class="log-box">No live events yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section reveal">
+        <h2>Dashboard Preview</h2>
+        <div class="dashboard-mock">
+          <div class="mock-feed">Live Feed</div>
+          <div class="mock-stats">Violation Stats</div>
+          <div class="mock-graph">Trend Graphs</div>
+        </div>
+      </section>
+
+      <section id="analytics" class="section reveal">
+        <h2>Analytics & Insights</h2>
+        <div class="analytics-grid">
+          <article class="card" id="insight-trends">Violation trends by zone and rule type</article>
+          <article class="card" id="insight-peak-hours">Peak-hour heatmaps for targeted enforcement</article>
+          <article class="card" id="insight-risk-zone">AI predictions for accident-prone areas</article>
+        </div>
+      </section>
+
+      <section id="api" class="section reveal">
+        <h2>API Snapshot</h2>
+        <div class="api-grid">
+          <article class="card">
+            <h3><code>POST /detect</code></h3>
+            <p>Runs frame-level inference and returns objects, tracks, and violation events.</p>
+          </article>
+          <article class="card">
+            <h3><code>GET /violations</code></h3>
+            <p>Returns violation records with confidence scores, timestamps, and plate metadata.</p>
+          </article>
+          <article class="card">
+            <h3><code>GET /stats</code></h3>
+            <p>Serves operational analytics for dashboards and decision support workflows.</p>
+          </article>
+        </div>
+        <h3 class="subheading">Latest Violations</h3>
+        <div id="violations-list" class="card-grid"></div>
+      </section>
+
+      <section id="tech-stack" class="section reveal">
+        <h2>Tech Stack</h2>
+        <div id="stack-grid" class="badge-grid"></div>
+      </section>
+
+      <section id="deployment" class="section reveal">
+        <h2>Deployment & Scalability</h2>
+        <p>
+          This repository ships as a single Flask process with local SQLite—perfect for development and
+          interviews. The same service boundary could be containerized and placed behind a queue for
+          multi-camera ingestion without rewriting the core pipeline.
+        </p>
+      </section>
+
+      <section id="considerations" class="section reveal">
+        <h2>Real-World Considerations</h2>
+        <div class="analytics-grid">
+          <article class="card">Lighting and weather still matter—production systems add preprocessing, ROI masks, and model refresh.</article>
+          <article class="card">Occlusions challenge trackers; DeepSORT helps, but re-ID and map priors are the next step.</article>
+          <article class="card">Privacy: blur faces/license plates in public demos unless you own the footage and policy allows storage.</article>
+        </div>
+      </section>
+
+      <section id="challenges" class="section reveal">
+        <h2>Challenges & Solutions</h2>
+        <div class="analytics-grid">
+          <article class="card">Crowded scenes: confidence calibration + track re-identification logic</article>
+          <article class="card">Lighting shifts: adaptive preprocessing and exposure normalization</article>
+          <article class="card">Speed estimation: camera calibration and perspective correction models</article>
+        </div>
+      </section>
+
+      <section id="future" class="section reveal">
+        <h2>Future Scope</h2>
+        <div class="analytics-grid">
+          <article class="card">Smart traffic signal integration with dynamic timing recommendations</article>
+          <article class="card">Mobile app workflows for field officers and traffic authorities</article>
+          <article class="card">Edge AI deployment and deeper smart city platform integration</article>
+        </div>
+      </section>
+
+      <section id="resume" class="section reveal">
+        <h2>Why This Project Stands Out</h2>
+        <div class="analytics-grid">
+          <article class="card">Shows the full loop: browser capture → REST inference → rules → persistence → UI.</article>
+          <article class="card">Calibration is explicit (JSON), which reads well as engineering maturity to hiring managers.</article>
+          <article class="card">Easy to extend: swap models, add signal detection, or export SQLite to BI tools.</article>
+        </div>
+      </section>
+
+      <section id="social-proof" class="section reveal">
+        <h2>Impact Snapshot</h2>
+        <p class="lead" style="margin-top: -0.5rem">Illustrative outcomes—use these as examples of how you would pitch the system, not live pilot metrics.</p>
+        <div class="analytics-grid">
+          <article class="card">
+            <h3>Traffic Command Center Pilot</h3>
+            <p>"Review cycle reduced from 15 minutes to under 4 minutes per incident."</p>
+          </article>
+          <article class="card">
+            <h3>City Operations Team</h3>
+            <p>"Live trend cards helped us deploy field teams to peak-risk areas faster."</p>
+          </article>
+          <article class="card">
+            <h3>AI Reliability Notes</h3>
+            <p>"Stable performance through day/night variation with confidence-based verification."</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="section reveal">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Can SmartVision process multiple cameras at once?</summary>
+            <p>
+              The inference service is stateless aside from model weights and SQLite; you can run one worker per
+              camera or batch frames through a queue. This repo demonstrates a single-node loop clearly.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Is this suitable for real-world deployment?</summary>
+            <p>
+              It is a strong portfolio foundation. Production would add auth, monitoring, model CI, secure
+              storage, and jurisdiction-specific evidence handling—those are the talking points this structure
+              is meant to support.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can model outputs be verified before issuing challans?</summary>
+            <p>Yes. Confidence scores, frame evidence snapshots, and operator review flows can be included in enforcement workflow.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="cta" class="section reveal">
+        <div class="cta-box">
+          <h2>Ready to Deploy SmartVision?</h2>
+          <p>Integrate your city cameras, launch real-time monitoring, and turn raw traffic footage into actionable safety intelligence.</p>
+          <a class="btn btn-primary" href="#realtime-lab">Try Real-Time Lab</a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div>
+        <h3>SmartVision</h3>
+        <p>AI-Powered Traffic Monitoring & Violation Detection System</p>
+      </div>
+      <div>
+        <p>Developer: Your Name</p>
+        <p>Email: your-email@example.com</p>
+        <p>GitHub: <a href="#" aria-label="GitHub profile">github.com/your-profile</a></p>
+      </div>
+    </footer>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "_readme": "Defaults match the Real-Time Lab webcam: frames are native video resolution (ideal 1280x720), origin top-left, x increases right, y increases down. Vehicles are assumed to move left→right (LTR). The stop line is a horizontal segment near the lower third (~72% of frame height) spanning most of the lane width. Tune p1/p2 to your footage and restart the backend.",
+  "camera": {
+    "id": "CAM-01",
+    "location": "SmartVision Lab (local demo)"
+  },
+  "red_light": {
+    "enabled": false,
+    "stop_line": {
+      "p1": [80, 520],
+      "p2": [1200, 520]
+    },
+    "signal_state": "GREEN"
+  },
+  "wrong_direction": {
+    "enabled": false,
+    "expected_direction": "LTR",
+    "min_dx_pixels": 30
+  },
+  "speed": {
+    "enabled": false,
+    "meters_per_pixel": 0.02,
+    "speed_limit_kmph": 45
+  },
+  "ocr": {
+    "enabled": true
+  },
+  "models": {
+    "yolo": {
+      "weights": "yolov8n.pt",
+      "vehicle_classes": ["car", "motorcycle", "bus", "truck"]
+    }
+  }
+}
+

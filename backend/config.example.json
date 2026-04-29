@@ -1,0 +1,35 @@
+{
+  "_readme": "Copy to config.json. Coordinates are in pixels on the incoming frame (see config.json header comment).",
+  "camera": {
+    "id": "CAM-01",
+    "location": "Junction A"
+  },
+  "red_light": {
+    "enabled": true,
+    "stop_line": {
+      "p1": [80, 520],
+      "p2": [1200, 520]
+    },
+    "signal_state": "RED"
+  },
+  "wrong_direction": {
+    "enabled": true,
+    "expected_direction": "LTR",
+    "min_dx_pixels": 30
+  },
+  "speed": {
+    "enabled": true,
+    "meters_per_pixel": 0.02,
+    "speed_limit_kmph": 45
+  },
+  "ocr": {
+    "enabled": true
+  },
+  "models": {
+    "yolo": {
+      "weights": "yolov8n.pt",
+      "vehicle_classes": ["car", "motorcycle", "bus", "truck"]
+    }
+  }
+}
+
